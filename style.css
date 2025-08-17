@@ -1,0 +1,93 @@
+:root {
+  --bg-color: #ffffff;
+  --text-color: #000000;
+  --card-bg: #f0f0f0;
+  --card-hover: #e0e0e0;
+}
+
+body.dark {
+  --bg-color: #121212;
+  --text-color: #ffffff;
+  --card-bg: #1e1e1e;
+  --card-hover: #2a2a2a;
+  background: #222;
+  color: #fff;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
+}
+
+.theme-toggle {
+  text-align: right;
+  padding: 1rem;
+}
+
+button {
+  padding: 0.5rem 1rem;
+  background: var(--card-bg);
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+  color: var(--text-color);
+  transition: background 0.3s;
+}
+
+button:hover {
+  background: var(--card-hover);
+}
+
+h1 {
+  text-align: center;
+  margin-top: 1rem;
+}
+
+.gallery {
+  display: flex;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 2rem;
+  flex-wrap: wrap;
+}
+
+.card {
+  background: var(--card-bg);
+  padding: 1rem;
+  border-radius: 10px;
+  width: 300px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s, background 0.3s;
+  opacity: 0;
+  animation: fadeIn 1s forwards;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  background: var(--card-hover);
+}
+
+.card img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+.fade-in {
+  opacity: 0;
+  animation: fadeIn 1s ease-in forwards;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
